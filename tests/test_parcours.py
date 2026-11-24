@@ -90,6 +90,10 @@ class Parcours:
     # ------------------------------------------------------------------ plomberie
     def _ferme_congrats(self, loc):
         self.congrats += 1
+        try:
+            self.congrats_txt = loc.locator(".cgt").text_content(timeout=1000)
+        except Exception:
+            self.congrats_txt = "?"
         loc.locator("button").click()
 
     def check(self, titre, cond, detail=""):
@@ -485,6 +489,18 @@ def s02_creation_profil(P):
     h = P.ev("() => vySt().h['nouns:2']")
     P.check("Kai's voyage : 2e série sans faute le même jour = port certifié, +1 pièce",
             bool(h.get("c")) and len(h["r"]) == 2 and h["r"][0] == h["r"][1] and P.ev("() => vyGold().n") == g0 + 1, h)
+    # « Congrats! » de Kai (PO, 24/11 : « un peu trop souvent ») : seulement les grandes étapes (tampon, bateau, tempête)
+    p.wait_for_timeout(1500)
+    P.check("Kai's voyage : le 1er port certifié de l'île ouvre « New stamp! »", getattr(P, "congrats_txt", "") == "New stamp!", getattr(P, "congrats_txt", ""))
+    c0 = P.congrats
+    P.ev("() => { document.querySelectorAll('.congrats').forEach(x => x.remove()); XMODE = null; vyStart('nouns:3'); }")
+    serie()
+    P.click("#vyagain")
+    serie()
+    p.wait_for_timeout(1500)
+    P.check("Kai's voyage : un port certifié ordinaire n'ouvre plus la fenêtre « Congrats! »",
+            bool(P.ev("() => vySt().h['nouns:3'].c")) and P.congrats == c0 and P.ev("() => !document.querySelector('.congrats')") is True,
+            f"{P.congrats - c0} fenêtre(s) : {getattr(P, 'congrats_txt', '')}")
     # lieux (PO, 22/11 et 23/11) : 70 dessins ; un port retient son lieu ; un port commencé avant garde l'ancienne règle
     P.check("Kai's voyage : 70 lieux, chacun avec sa légende et son image",
             P.ev("() => VY_LIEUX.length === 70 && VY_LIEUX.every(Boolean) && new Set(VY_LALL).size === 70") is True)
