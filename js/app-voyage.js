@@ -686,13 +686,17 @@ ${coins ? `<div class="vywin">${vyIcon.coin}<b>+${coins}</b><span>${coins === 1 
         afterSpeech(() => kaiCongrats("Gift unlocked!", `You have <b>${G.n} gold coins</b>: enough for <b>${esc(gift.g)}</b>! Ask a parent.`, "Congrats! You have enough gold coins for your gift!"));
     else if (out === "cert" || out === "storm")   /* la fenêtre « Congrats! » de Kai, une fois qu'il a fini de parler */
         try {
+            /* PO, 24/11 : « arrêter les congrats à chaque drapeau planté, c'est un peu trop souvent ». Un port certifié
+               ordinaire n'ouvre plus la fenêtre (l'écran de fin montre déjà Kai et son drapeau) ; restent les grandes
+               étapes : nouveau tampon, nouveau bateau, grand voyage, et la tempête battue. */
             const c = vyCount(), b = vyBoat(c);
             const stamp = out === "cert" && vyIslDone(k) === 1, great = stamp && vyStamps() === VY_ISL.length;   /* 1er port de l'île : nouveau tampon */
-            afterSpeech(() => great ? kaiCongrats("Great voyage!", `Every island of the archipelago has its stamp in your passport!`, "Congrats! You've got the great voyage stamp!")
-                : stamp && !(b > vyBoat(c - 1)) ? kaiCongrats("New stamp!", `${esc(vyIsl(k).name)} is in your passport now. ${esc(vyHname(k, hn))} is certified!`, `Congrats! A new stamp for ${vyIsl(k).name}!`)
-                : out === "cert" && b > vyBoat(c - 1) ? kaiCongrats(`New boat: a ${VY_BOATS[b].name}!`, `${esc(vyHname(k, hn))} certified: <b>${c}</b> harbours on your voyage. Kai sails on a ${VY_BOATS[b].name} now!`, `Congrats! Kai has a new boat: a ${VY_BOATS[b].name}!`)
-                : out === "cert" ? kaiCongrats(`${esc(vyHname(k, hn))} certified!`, `${esc(vyIsl(k).name)}: your flag is planted. <b>${vyWords()}</b> words learnt on your voyage.`, `Congrats! ${vyHname(k, hn)} is certified!`)
-                : kaiCongrats("Storm beaten!", `${esc(vyHname(k, hn))} keeps its lighthouse on.`, "Congrats! You beat the storm!"));
+            const boat = out === "cert" && b > vyBoat(c - 1);
+            if (great || stamp || boat || out === "storm")
+                afterSpeech(() => great ? kaiCongrats("Great voyage!", `Every island of the archipelago has its stamp in your passport!`, "Congrats! You've got the great voyage stamp!")
+                    : stamp && !boat ? kaiCongrats("New stamp!", `${esc(vyIsl(k).name)} is in your passport now. ${esc(vyHname(k, hn))} is certified!`, `Congrats! A new stamp for ${vyIsl(k).name}!`)
+                    : boat ? kaiCongrats(`New boat: a ${VY_BOATS[b].name}!`, `${esc(vyHname(k, hn))} certified: <b>${c}</b> harbours on your voyage. Kai sails on a ${VY_BOATS[b].name} now!`, `Congrats! Kai has a new boat: a ${VY_BOATS[b].name}!`)
+                    : kaiCongrats("Storm beaten!", `${esc(vyHname(k, hn))} keeps its lighthouse on.`, "Congrats! You beat the storm!"));
         }
         catch (e) {
         }

@@ -128,3 +128,8 @@
 - Certification : l'ancienne image de Kai et son drapeau (jugée peu jolie par le PO) est remplacée par 6 images de Kai
   et son drapeau devant un phare (`img/voyage-drapeau-1.webp` à `-6`), image entière.
 - Choix d'après le numéro du port (1 à 6, puis on recommence). Les anciennes images restent dans img/ (non utilisées).
+
+## 24/11 — moins de « Congrats! » (PO : « arrêter les messages super congrats de Kai à chaque drapeau planté, un peu trop souvent »)
+- Un port certifié ordinaire n'ouvre plus la fenêtre « Congrats! » : l'écran de fin montre déjà Kai et son drapeau.
+- Restent les grandes étapes : nouveau tampon (1er port d'une île), nouveau bateau (5, 15, 30 ports), grand voyage,
+  cadeau débloqué, et la tempête battue (à retirer aussi si le PO la trouve trop fréquente).
