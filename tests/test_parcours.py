@@ -1211,6 +1211,15 @@ def s13_navigation(P):
                 P.check("Let's talk : une image et une question sont proposées", p.locator("#talkbody img").count() >= 1 and p.locator("#talkbody").inner_text().strip() != "")
             if pid == "t6":
                 P.check("Test 6th grade : au moins un contrôle listé", p.locator("#t6body [data-t6]").count() >= 1)
+                # unit 2 « School » (PO, 02/12) : 57 mots, tous dans le dictionnaire, chaque réponse acceptée dans les deux sens
+                u2 = P.ev("""() => { const t = T6.find(x => x.id === 'u2'), W = t ? t.sections.flatMap(s => s.w) : [], bad = [];
+                    for (const it of W) { const en = it[0].replace(/\\s*\\(.*\\)$/, '');
+                        if (!t6Check(en, it, 'fren').ok || !t6Check(it[1], it, 'enfr').ok) bad.push(it[0]);
+                        const w = en.replace(/^(a|an|the) /, '').toLowerCase();
+                        if (!NDICT.some(n => n.w.toLowerCase() === w || (n.pl || '').toLowerCase() === w)) bad.push('dico : ' + w); }
+                    return { n: W.length, date: t && t.date, bad }; }""")
+                P.check("Test 6th grade : unit 2 School, 57 mots le 7/12, tous au dictionnaire et acceptés dans les deux sens",
+                        u2["n"] == 57 and u2["date"] == "2026-12-07" and not u2["bad"], u2)
                 p.locator("#t6body [data-t6]").first.click()
                 P.check("Test 6th grade : le détail d'un contrôle s'ouvre", p.locator("#t6learn").count() == 1 or p.locator("#t6body [data-dir]").count() >= 1)
                 P.back("t6") if False else None

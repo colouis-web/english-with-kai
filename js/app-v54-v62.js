@@ -1442,7 +1442,34 @@ END_L.joy = { x: 0, y: 64, w: 200, h: 230, c: [270, 62], r: [88, 56], tip: [176,
 })();
 "india australia scotland wales ireland spain italy germany canada china japan brazil mexico egypt belgium switzerland portugal".split(" ").forEach(w => TK_NAMES.add(w));
 /* --- les contrôles : [anglais affiché, français affiché, autres réponses anglaises, autres réponses françaises] --- */
-const T6 = [{ id: "u1", date: "2026-11-02", title: "Unit 1 · My world", sub: "Colours, personality, pets and animals, countries, identity", sections: [
+/* unit 2 « School » (PO, 02/12 : photo de la page 47 du manuel, contrôle le lundi 7 décembre) : en tête, c'est le prochain */
+const T6 = [{ id: "u2", date: "2026-12-07", title: "Unit 2 · School", sub: "Days, school subjects, places, things, people, uniform", sections: [
+            { h: "Days of the week", w: [["Monday", "lundi"], ["Tuesday", "mardi"], ["Wednesday", "mercredi"], ["Thursday", "jeudi"], ["Friday", "vendredi"], ["Saturday", "samedi"], ["Sunday", "dimanche"]] },
+            { h: "School subjects", w: [["English", "l'anglais"], ["maths", "les maths", ["mathematics"], ["mathématiques", "les mathématiques"]], ["history", "l'histoire"], ["geography", "la géographie"],
+                    ["French", "le français"], ["German", "l'allemand"], ["Spanish", "l'espagnol"], ["science", "les sciences", ["sciences"], ["la science", "sciences"]],
+                    ["drama", "le théâtre", [], ["théâtre", "l'art dramatique"]], ["design and technology (D&T)", "la technologie", ["design & technology", "d&t", "d & t", "dt"], ["technologie", "la techno"]],
+                    ["computing", "l'informatique"], ["music", "la musique"], ["art", "les arts plastiques", [], ["arts plastiques", "le dessin", "l'art"]],
+                    ["PE", "l'EPS, le sport", ["p e", "physical education"], ["eps", "le sport", "sport", "l'éducation physique"]]] },
+            { h: "School places", w: [["the classroom", "la salle de classe", [], ["la classe"]], ["the science lab", "le labo de sciences", ["science laboratory", "the science laboratory"], ["le laboratoire de sciences", "le labo", "le laboratoire"]],
+                    ["the library", "la bibliothèque", [], ["le cdi"]], ["the playground", "la cour de récréation", [], ["la cour", "la cour de récré"]],
+                    ["the gym", "le gymnase", ["gymnasium", "the gymnasium"], ["la salle de sport"]], ["the computer lab", "la salle informatique", ["computer room", "the computer room"], ["la salle d'informatique"]],
+                    ["the dining hall", "la cantine", ["canteen", "the canteen"], ["le réfectoire"]]] },
+            { h: "School things", w: [["a schoolbag", "un cartable", ["school bag"], ["un sac d'école", "un sac", "un sac à dos"]], ["a notebook", "un cahier", [], ["un carnet"]],
+                    ["a calculator", "une calculatrice", [], ["une calculette"]], ["a pen", "un stylo"], ["a pencil", "un crayon", [], ["un crayon à papier", "un crayon de papier", "un crayon gris"]],
+                    ["a pencil case", "une trousse"], ["scissors", "des ciseaux", [], ["une paire de ciseaux"]], ["a ruler", "une règle"], ["a rubber", "une gomme", ["eraser", "an eraser"]],
+                    ["a pencil sharpener", "un taille-crayon", ["sharpener", "a sharpener"]], ["a glue stick", "un bâton de colle", [], ["un tube de colle", "de la colle", "la colle", "colle"]],
+                    ["coloured pencils", "des crayons de couleur", ["colored pencils", "colouring pencils", "coloured pencil"], ["crayons de couleur", "un crayon de couleur"]],
+                    ["felt pens", "des feutres", ["felt-tip pens", "felt tip pens", "felt pen"], ["feutres", "un feutre"]], ["a highlighter", "un surligneur", [], ["un fluo", "un stabilo"]],
+                    ["a lunch box", "une boîte à déjeuner", ["lunchbox", "a lunchbox"], ["une lunch box", "une boîte à goûter", "une boîte repas"]]] },
+            { h: "People at school", w: [["a headteacher", "le principal, la principale", ["head teacher", "a head teacher", "the head"], ["principal", "principale", "le directeur", "la directrice", "directeur", "directrice", "le chef d'établissement"]],
+                    ["a teacher", "un professeur", [], ["le prof", "la prof", "un prof", "une prof", "professeur", "la professeure", "une professeure", "un enseignant", "une enseignante"]],
+                    ["a pupil", "un(e) élève", ["student", "a student"], ["un élève", "une élève", "élève"]],
+                    ["a prefect", "un(e) élève responsable", [], ["un élève responsable", "une élève responsable", "élève responsable"]]] },
+            { h: "School uniform", w: [["a school badge", "un écusson de l'école", ["badge", "a badge"], ["un écusson", "l'écusson", "un badge"]], ["a tie", "une cravate"], ["a blazer", "un blazer", [], ["une veste", "une veste d'uniforme"]],
+                    ["a jumper", "un pull", ["sweater", "a sweater", "pullover", "a pullover"], ["un pull-over", "un pullover", "un chandail"]], ["a shirt", "une chemise"], ["a skirt", "une jupe"],
+                    ["trousers", "un pantalon", [], ["pantalon", "des pantalons"]], ["tights", "des collants", [], ["un collant", "collants"]], ["socks", "des chaussettes", ["sock"], ["chaussettes", "une chaussette"]],
+                    ["shoes", "des chaussures", ["shoe"], ["chaussures", "une chaussure"]]] }
+        ] }, { id: "u1", date: "2026-11-02", title: "Unit 1 · My world", sub: "Colours, personality, pets and animals, countries, identity", sections: [
             { h: "Colours", w: [["blue", "bleu", [], ["bleue"]], ["green", "vert", [], ["verte"]], ["pink", "rose"], ["orange", "orange"], ["brown", "marron", [], ["brun", "brune"]], ["yellow", "jaune"],
                     ["red", "rouge"], ["white", "blanc", [], ["blanche"]], ["grey", "gris", ["gray"], ["grise"]], ["black", "noir", [], ["noire"]], ["purple", "violet", [], ["violette"]]] },
             { h: "Personality and other characteristics", w: [["adorable", "adorable", ["cute"]], ["intelligent", "intelligent", ["clever", "smart"], ["intelligente"]], ["calm", "calme"],
